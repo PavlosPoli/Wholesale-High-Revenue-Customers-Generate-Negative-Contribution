@@ -100,9 +100,9 @@ Margins are % of net revenue in the same window.
 
 ---
 
-## 7. Detailed findings
+## Detailed findings
 
-### 7.1 Revenue rank vs contribution (Q1)
+### Revenue rank vs contribution (Q1)
 
 <img width="1760" height="896" alt="image" src="https://github.com/user-attachments/assets/3d1fafd7-707a-4bbd-b84a-8ec0260a296e" />
 
@@ -114,7 +114,7 @@ Margins are % of net revenue in the same window.
 
 <img width="1760" height="896" alt="image" src="https://github.com/user-attachments/assets/08a08e30-9760-440c-bb5a-a38e0c8c19bd" />
 
-### 7.2 Paper: the main cause of margin erosion
+### Paper: the main cause of margin erosion
 
 <img width="1760" height="896" alt="image" src="https://github.com/user-attachments/assets/6ccdea4f-8496-442d-bab8-4c70f7df1583" />
 
@@ -128,7 +128,7 @@ Margins are % of net revenue in the same window.
 
 **[Hyp]** The annual price update missed the February cost step, or contracts fix paper prices. Neither can be tested without pricing records.
 
-### 7.3 Price leakage and discounts (Q2)
+### Price leakage and discounts (Q2)
 
 **[Obs] Discounts are deepest for the biggest customers.**
 - Leakage (agreed + manual + bonus + credits, as % of list): 25.9% in the top revenue decile and **29.6% for retail chains**, against 9.8–17.7% elsewhere.
@@ -150,7 +150,7 @@ Margins are % of net revenue in the same window.
 - Price-error credits spiked briefly after the system switch (Jun–Sep 2024), then returned to normal.
 - **H6 is not supported** for the window.
 
-### 7.4 Delivery and order size (Q3–Q4)
+### Delivery and order size (Q3–Q4)
 
 <img width="1760" height="896" alt="image" src="https://github.com/user-attachments/assets/f34ef887-0ed5-4ff5-8331-c0edd3080c57" />
 
@@ -170,7 +170,7 @@ Margins are % of net revenue in the same window.
 - Crew cost is driven by trips, not drops: an extra drop adds €0.74–1.57 of crew cost (regression over 11,772 trips).
 - **[Int]** Cutting small drops saves little cash. Cutting trips saves more.
 
-### 7.5 Payment behaviour and write-offs (Q5)
+### Payment behaviour and write-offs (Q5)
 
 **[Obs] Every segment pays later than its terms.** Value-weighted, from the matured cohort:
 
@@ -188,7 +188,7 @@ Margins are % of net revenue in the same window.
 - The 7 non-paying accounts have 96–100% of their Oct 2025–Mar 2026 invoices unpaid. Company-wide, only 2.8% of invoices that old are still open.
 - **H7 is supported for write-offs.** Financing cannot be tested until the rate is given.
 
-### 7.6 Where losses come from, and how avoidable they are (Q6, Q8)
+### Where losses come from, and how avoidable they are (Q6, Q8)
 
 <img width="1760" height="736" alt="image" src="https://github.com/user-attachments/assets/f7121fa0-d5c6-40f9-84ee-efdcf5c578c7" />
 
@@ -226,7 +226,7 @@ Every action has an owner, a primary KPI, a guardrail, an evaluation method and 
 - **Rank customers on fully loaded profit.** The overhead allocation has no causal basis.
 - **Target "remote" routes.** Density, not distance, drives cost.
 
-## 9. Impact calculations
+## Impact calculations
 
 <img width="1760" height="864" alt="image" src="https://github.com/user-attachments/assets/871f7821-91ad-4a70-b671-480716a98ad0" />
 
