@@ -1,284 +1,148 @@
-# Wholesale: Customer Profitability Review
-### Business context
+# Wholesale: Customer Profitability Review (summary)
 
-A wholesale distributor used here as a portfolio case, asks for a review of which customer accounts earn and which lose money after all costs of 
-serving them. It supplies consumables to the hospitality and cleaning trades: paper and tissue, cleaning chemicals, gloves, disposable tableware, food packaging, guest hygiene, office 
-supplies and kitchen equipment. It sells about 535 products bought from 14 suppliers. It operates from a head office and 7 branches in Greece, Bulgaria and Cyprus. 22 sales 
-representatives serve about 1,545 customers: restaurants, hotels, independent shops, cleaning companies, retail chains and public-sector buyers. Its own fleet of 29 trucks 
-delivers on 22 routes.
-Company’s records start in January 2022 and run on two systems: a legacy system through 
-October 2023 and a current one after it
+Oct 10, 2026 · @Pavlos Poli
 
-### Management report
+The business sold more in the last 12 months, but it kept no more money: revenue rose 6.8% to €35.38M while contribution after delivery stayed flat at about €5.7M.
 
-**Analysis window:** Oct 2025–Sep 2026 (prior window: Oct 2024–Sep 2025)
-**Data cut-off:** 30 Sep 2026
-**Prepared:** 15 Oct 2026
+## Business context
 
-**Labels:**
-- **[Obs]** observed or calculated from the data.
-- **[Int]** our interpretation.
-- **[Hyp]** a possible cause the data cannot prove.
-- **[A]** an assumption used in an estimate.
+The business is a wholesale distributor. It sells to 1,348 customers from 7 branches in Greece, Bulgaria and Cyprus and delivers on 22 routes. The window studied is Oct 2025–Sep 2026, compared with the same 12 months a year earlier.
 
-Every impact is an **estimate**, shown as a range.
+- Margin after delivery (CM3) fell from 20.8% (Oct 2022–Sep 2023) to 16.2%.
+- The brief’s belief: “our biggest customers are losing us money.”
+- The business switched ERP systems on 31 May / 3 Jun 2024 (not in Oct 2023, as the brief said), so the history sits in two systems that share no IDs.
 
----
+In simple words: the business sells more every year but the money left over has stopped growing. Someone had to find out where it goes.
 
-## Executive summary
+## Business goal
 
-**In one sentence:** The company's problem is not that its biggest customers lose money. It is that it has stopped charging for some of its costs: a paper cost rise never passed on, goods shipped to customers who stopped paying and one rep's discounts.
+The goal is to find out which customers really make money once every cost of serving them is counted, and to say what to change. The brief’s starting belief (big customers lose money) was a hypothesis to test, not a fact to build on.
 
-**What I found**
+- Rank 1,348 customers by contribution after discounts, credits, bonuses, delivery, late payment and write-offs, not by revenue.
+- Explain why revenue grew 6.8% while contribution stayed flat.
+- Turn the answer into actions with an owner, a measure, a guardrail and an impact range.
 
-| # | Finding | Evidence | Confidence |
-|---|---|---|---|
-| 1 | **Revenue grew 6.8% (to €35.38M), but contribution after delivery stayed flat at €5.73M.** CM3 margin fell from 20.8% (Oct 22–Sep 23) to 16.2% | Model, reconciled | High |
-| 2 | **All of the gross-margin decline is paper.** On 1 Feb 2025, paper purchase prices rose 15.6% (supplier invoices: +17%), but selling prices rose only about 2%. Paper margin fell from 21.7% to 8.2%; every other category held at about 28% | Two independent sources | High |
-| 3 | **Big customers earn the most euros, at a lower margin.** Only 32 of 1,348 accounts lose money (−€54.9k, 1% of contribution), and only one of them is in the top 50 by revenue | Robust across allocation methods | High |
-| 4 | **78% of all customer losses come from 7 accounts that stopped paying** (last payment between Dec 2022 and Jul 2025), yet Meltemi kept delivering to them (€97.7k in the window) | Actual unpaid balances | High |
-| 5 | **One rep (REP-09) has given 8% manual discounts on most orders since Sep 2024.** The other 19 reps average about 0.45%. That is €159k a year above what the customer mix explains | Payments confirm the discounts were billed | High |
-| 6 | **Since Jan 2026, customers order more often and in smaller amounts, mainly through the web shop** (drops +33%, revenue +8%). Small drops look loss-making on average cost, but an extra drop costs only about €1–2 in cash | Trip-level regression | High (pattern) / unknown (cause) |
+Shared overheads and sales-rep visit cost are outside the base case (the brief excluded them, and there is no visit data). The financing rate was not supplied, so financing is €0 in the final layer (CM4) for now.
 
-**What I recommend:** seven actions, with an expected **€589k a year** (range €204k–€1.25M) plus about **€413k of one-off cash** from collections.
+In simple words: before deciding who to keep, count what each customer really costs.
 
-Three quick, low-risk actions carry 82% of the expected value:
-1. Pass on the paper cost increase.
-2. Put the 7 non-paying accounts on credit hold.
-3. Introduce discount approval limits for REP-09 (and a threshold rule for all reps).
+## Dataset structure
 
-**I do not recommend dropping small customers.** It would save little cash and lose positive gross margin.
+The raw data has 45 tables (about 2.5M rows) from two ERP systems. It was cleaned and rebuilt into a model with one sales-line fact at the centre, and revenue ties to the cent across every level. Every join is a left join from the fact being built, and every row count was tested, so no join added or lost a record.
 
-<img width="1760" height="896" alt="image" src="https://github.com/user-attachments/assets/dbf4ae63-a254-458b-b508-4596d6e5addb" />
+<img width="4266" height="1268" alt="image" src="https://github.com/user-attachments/assets/cb4cb4b3-0851-4610-8666-8d51f20426c3" />
 
----
+Read it left to right: raw tables feed the sales lines, drops (deliveries) hold the trip and customer links, invoices follow drops one to one, and the marts roll everything up to one row per customer.
 
-## The decision this changes
+| Grain (one row is...) | Table | Used for |
+| --- | --- | --- |
+| a delivered order line | fct\_sales\_line | Cost of goods, product mix |
+| a delivery (drop) | fct\_drop\_cost | Cost to serve: drop size, stops, kg |
+| an invoice | fct\_invoice | Payment behaviour, write-offs |
+| a customer by month | mart\_customer\_month | Trends over time |
+| a customer (one row) | mart\_customer\_window | Ranking and the decision |
 
-| | Before this review | After this review |
-|---|---|---|
-| **Rule** | Protect accounts by revenue rank | Manage by *driver*: price recovery, credit control, discount governance, service terms |
-| **View of large accounts** | Assumed to hide losses | They earn the most euros at lower margins. Only one top-50 account loses money, and its loss is smaller than its manual discount |
-| **View of small accounts** | Candidates for exit | Losses are mostly *allocated* delivery cost that would stay. Change terms (fee, delivery days) instead of exiting |
-| **Biggest lever** | Customer selection | **Paper pricing**, which accounts for most of the margin erosion. It is a pricing issue, not a customer one |
+One order equals one drop equals one invoice. Contribution is built in layers: CM1 = revenue minus cost of goods; CM2 = CM1 minus credits and bonuses; CM3 = CM2 minus delivery cost; CM4 = CM3 minus estimated write-offs. Revenue of €300,591 that cannot be linked to a customer (UNATTRIBUTED) is kept in company totals but left out of customer rankings.
 
----
+## Analytical techniques and why I used them
 
-## Definitions
+The core business question is whether the business's biggest customers really lose money, and if not, where the money goes. Each part of it was turned into an analytical question and matched to the simplest method that could answer it. Customer data is heavily skewed (the top 10% hold 56.3% of revenue), so most tests compare ranks or resample the data instead of using averages. No black-box model was needed, because none would have changed the decision.
 
-| Term | Definition (approved) |
-|---|---|
-| Net revenue | Delivered qty × list price × (1 − agreed %) × (1 − manual %). Rebuilt from lines; matches payments to the cent on 91.3% of invoices |
-| **CM1** gross margin | Net revenue − cost of goods (purchase price in force on the order date) |
-| **CM2** commercial contribution | CM1 − credit notes − bonuses (bonus derived: rate × qualifying sales; the rule is assumed) |
-| **CM3** after delivery | CM2 − delivery cost. Base allocation = **hybrid**: crew and tolls per stop, fuel by kg |
-| **CM4** after cash costs | CM3 − financing cost − estimated write-offs. Write-off and DSO rates come from a matured cohort (invoices Oct 2024–Dec 2025). **The financing rate is not supplied, so financing = €0 in CM4 for now** |
-| Avoidable contribution | Range: low = CM4 (all costs leave with the account); high = CM4 + delivery cost (the truck still runs) |
-| Rates | Always sum(numerator) ÷ sum(denominator), never an average of averages |
+| Business question | Analytical question | Technique | Why this one |
+| --- | --- | --- | --- |
+| Can we trust the numbers? (Q0) | Do the legacy and current systems join into one customer history that reconciles to invoiced revenue? | Reconciliation and join tests | Every later number depends on no join adding or losing a record. Revenue is €35,376,110 at every level and 25 of 25 tests pass |
+| Do the biggest customers lose money? (Q1, Q8) | Does revenue rank predict contribution rank, and how many top accounts have negative CM4? | Contribution layers CM1–CM4, ranking and concentration | One profit figure hides the cause; layers show it. Rates are always total ÷ total, never an average of averages. Result: 32 loss-makers, 1 in the top 50 |
+| Why did margin fall while revenue grew? (Q2) | Where does price leak between list price and what the business keeps, and which effect moved gross margin? | Price, volume, unit-cost and mix bridge | Splits one change into its causes with no unexplained remainder: unit cost −€897k, price +€755k, volume +€434k, mix +€4k |
+| Is one rep’s discount level just chance? (Q2) | Is that rep’s manual discount beyond what customers of the same kind would produce? | Permutation test within segment and drop-size groups | Compares the rep with similar customers and assumes no distribution. Result: 7.5 times the expected level, Holm p = 0.004 |
+| Do small, frequent orders drive delivery cost? (Q3, Q4) | Does delivery cost change with the allocation method, and what does one extra drop really cost? | Four allocation methods plus a marginal-cost regression on trips | Allocation is a choice, so I tested it. Average cost per drop overstates the saving from dropping small orders; an extra drop costs about €1–2 in cash |
+| Why are orders smaller and more frequent? (Q4) | Did average drop value change suddenly or drift, and when? | Interrupted time series with placebo dates | Separates a step from a slow drift. Result: −20.8% in a step in Feb 2026, beyond any placebo date. This is why the web shop is not shown to be the cause |
+| Which losses are real and avoidable? (Q5, Q6, Q9) | What do late payment and write-offs cost, how much of each loss leaves with the account, and does the bottom 20 survive other methods and cleaning choices? | Avoidable-cost range, matured-cohort write-off rates and sensitivity switches | Exiting saves only the costs that leave. Turning off pending links, trip-cost fixes or the bonus rule leaves 16–19 of the bottom 20 unchanged |
+| What is each action worth, and how will we know it worked? (Q7) | What is the profit effect of each action as a range, and against which comparison group is it checked? | Scenario ranges and before-and-after comparison groups | The data has no price elasticities, so impacts are ranges with stated assumptions rather than single numbers |
 
-**Two CM4 totals appear and both are correct:**
-- **€5.66M** includes the UNATTRIBUTED member (revenue that cannot be linked to a customer) and reconciles to the sales lines.
-- **€5.61M** covers the 1,348 ranked customers.
-- The €50.0k difference is the unattributed member.
+Also used in the exploratory work, to describe and check patterns rather than decide: rank correlations (Spearman, with false-discovery control), outlier tests on the median and MAD, Kruskal–Wallis and Jonckheere–Terpstra rank tests, Fisher’s exact test with odds ratios, and bootstrap confidence intervals with a fixed seed. Statistical tests show that a pattern is unlikely to be chance. They do not show why it happened.
 
-## KPI summary
+In simple words: I used simple, checkable methods, and asked each result: could this be luck, and does it survive a different way of counting?
 
-| KPI | Oct 22–Sep 23 | Oct 23–Sep 24 | Oct 24–Sep 25 | **Oct 25–Sep 26** | Change vs prior |
-|---|---|---|---|---|---|
-| Net revenue | €26.63M | €30.54M | €33.13M | **€35.38M** | +€2.24M (+6.8%) |
-| CM1 % | 27.4% | 26.7% | 23.4% | **22.3%** | −1.1 pp |
-| CM2 % | 25.7% | 24.7% | 21.6% | **20.5%** | −1.1 pp |
-| CM3 € / % | €5.54M / 20.8% | €6.19M / 20.3% | €5.73M / 17.3% | **€5.73M / 16.2%** | +€5k (+0.1%) / −1.1 pp |
-| CM4 excl. financing | €5.48M / 20.6% | €6.13M / 20.1% | €5.67M / 17.1% | **€5.66M / 16.0%** | −€6k (−0.1%) |
-| Delivery cost % of revenue | 4.85% | 4.45% | 4.33% | **4.32%** | flat |
-| Drops | 20,440 | 22,364 | 23,782 | **29,944** | +25.9% |
-| Accounts with CM4 < 0 | | | | **32 of 1,348** (2.4%) | |
-| Financing cost per 1 pp of rate | | | | **€72k/yr** | rate pending |
+## Insights summary
 
-Margins are % of net revenue in the same window.
+The big customers are not the problem. The business stopped charging for some of its costs: a paper cost rise never passed on, goods shipped to customers who stopped paying, and one rep’s discounts.
 
-**What moved CM1, prior window → window** (continuing products, residual €0):
+| # | Insight | Evidence (denominator) | Confidence |
+| --- | --- | --- | --- |
+| 1 | Revenue grew 6.8% to €35.38M, but contribution after delivery (CM3) stayed flat at €5.73M, and its margin fell from 20.8% to 16.2% | Reconciled model, 12-month window | High |
+| 2 | All of the gross-margin decline is paper. Paper purchase prices rose 15.6% on 1 Feb 2025 (supplier invoices: +17%), selling prices rose about 2%. Paper margin fell from 21.7% to 8.2%; other categories held near 28% | Two independent sources | High |
+| 3 | Only 32 of 1,348 accounts lose money (2.4%), together −€54.9k or 1% of contribution. Only 1 is in the top 50 by revenue. The top 10% bring 56.3% of revenue, but at a lower margin | Holds across four delivery-cost allocation methods | High |
+| 4 | 7 accounts that stopped paying cause 78% of customer losses, yet the business kept delivering to them (€97.7k in the window) | Actual unpaid balances | High |
+| 5 | One rep (anonymised here) gives manual discounts of about 8% on most orders; the other 19 reps average about 0.45%. That is €159k a year above what the customer mix explains. A permutation test puts this far beyond chance (Holm p = 0.004) | Payments confirm the discounts were billed | High |
+| 6 | Since Jan 2026 customers order more often in smaller amounts: drops +33% and revenue +8% since Jan 2026. Over the full window, drops rose 25.9% (29,944 vs 23,782). Average drop value fell 20.8% in a sudden step in Feb 2026, beyond any placebo date | Trip-level regression and time-series test | High (pattern), unknown (cause) |
+| 7 | 10.7% of drops (3,215 of 29,944) cost more to deliver than their value, but an extra drop costs only about €1–2 in cash, so small drops are not a reason to drop customers | Marginal-cost regression | Medium |
 
-| Effect | € |
-|---|---|
-| Volume | +434k |
-| Price | +755k |
-| **Unit cost** | **−897k** |
-| Mix | +4k |
+&#91;Int\] The size of the loss on small accounts depends on how delivery cost is shared, so those accounts are not clear exit cases. \[Hyp\] The web shop may have driven the smaller orders, but its share rose gradually (+1.1 pp, p = 0.20) while drop size fell suddenly, so the data does not support it as the cause. Correlation in this data cannot prove cause.
 
-**What moved CM3:** the drop count cost −€371k, offset by a lower cost per drop (+€275k).
+In simple words: the biggest customers are not losing money. The leaks are a price that was never raised, customers who stopped paying, and one person giving too many discounts.
 
----
+## Recommendations
 
-## Detailed findings
+Manage customers by the driver of the loss, not by revenue rank, and start with the three low-risk fixes that carry most of the value.
 
-### Revenue rank vs contribution (Q1)
+- **Recover the paper cost increase through pricing.** This is the largest lever, and it is a price issue, not a customer issue.
+- **Stop supplying customers who have stopped paying.** Put the 7 non-payers on credit hold and adopt a standing hold rule.
+- **Govern discounts.** Set approval limits, starting with the one rep whose manual discounts stand out, and a threshold rule for all reps.
+- **Reduce the cost of small orders without exiting small customers.** Use a fee on small web orders and denser routes, tested branch by branch.
+- **Renegotiate retail-chain terms at renewal,** with a walk-away floor so no account turns loss-making.
+- **Close the data gaps** (financing rate, bonus rule, the 67 customers and 20 products pending confirmation) and refresh the model every quarter.
 
-<img width="1760" height="896" alt="image" src="https://github.com/user-attachments/assets/3d1fafd7-707a-4bbd-b84a-8ec0260a296e" />
+## Estimated impact
 
-**[Obs] Revenue rank predicts contribution in euros, but not margin.**
-- Rank correlation of revenue with CM4 €: **0.95**. With CM4 margin %: 0.39.
-- 25 of the 32 loss-makers sit in the two smallest revenue deciles.
-- The top decile brings 56.4% of revenue and 45.5% of CM4, at a 12.9% CM4 margin (19.9–21.5% in deciles 2–6).
-- **H1 is partly supported:** big accounts earn lower margins, not losses.
+The actions together are estimated at €589k a year (range €204k–€1.25M), plus about €413k of one-off cash from collections. This is an estimate, not a guaranteed result. For scale, CM4 excluding financing in the window is €5.66M.
 
-<img width="1760" height="896" alt="image" src="https://github.com/user-attachments/assets/08a08e30-9760-440c-bb5a-a38e0c8c19bd" />
-
-### Paper: the main cause of margin erosion
-
-<img width="1760" height="896" alt="image" src="https://github.com/user-attachments/assets/6ccdea4f-8496-442d-bab8-4c70f7df1583" />
-
-<img width="1760" height="896" alt="image" src="https://github.com/user-attachments/assets/0242db48-d22a-44e3-aaf4-1a8f5544bca3" />
-
-**[Obs] Paper costs jumped once and stayed up.**
-- Purchase prices rose a median 15.6% on 1 Feb 2025, across all 91 paper products and all 3 suppliers.
-- Supplier invoices confirm it: +17% from Mar 2025.
-- List prices change each 1 Jan, and paper net price rose only about 2%.
-- Paper is 30% of revenue. In the window its CM1 is €0.88M; at the 2022–23 margin it would have been €1.45M higher. This is the size of the gap, not a recoverable amount.
-
-**[Hyp]** The annual price update missed the February cost step, or contracts fix paper prices. Neither can be tested without pricing records.
-
-### Price leakage and discounts (Q2)
-
-**[Obs] Discounts are deepest for the biggest customers.**
-- Leakage (agreed + manual + bonus + credits, as % of list): 25.9% in the top revenue decile and **29.6% for retail chains**, against 9.8–17.7% elsewhere.
-- **H2 is supported.**
-
-<img width="1760" height="896" alt="image" src="https://github.com/user-attachments/assets/e264c7c6-27fb-4399-88ab-b0be9a43ab3e" />
-
-**[Obs] One rep, REP-09, stands apart on manual discounts.**
-- 8.0% of value, against 0.42–0.49% for each of the other 19 reps.
-- After adjusting for segment and drop size, that is 7.5× the expected level: **€159k above expectation** in the window.
-- Fixed discount levels of 5, 8, 10, 12 and 15%.
-- Payments confirm it was billed: 96.3% of invoices settle within 0.5%.
-- Two retail chains (CUS-00261, CUS-00356) received €97.7k of it.
-- **H3 is supported for REP-09 only.**
-- **[Hyp]** The cause (authority change, instruction, or system default) cannot be tested without approval logs.
-
-**[Obs] Credit notes are small and spread out.**
-- 0.60% of revenue, across 999 customers.
-- Price-error credits spiked briefly after the system switch (Jun–Sep 2024), then returned to normal.
-- **H6 is not supported** for the window.
-
-### Delivery and order size (Q3–Q4)
-
-<img width="1760" height="896" alt="image" src="https://github.com/user-attachments/assets/f34ef887-0ed5-4ff5-8331-c0edd3080c57" />
-
-<img width="1760" height="992" alt="image" src="https://github.com/user-attachments/assets/54bfdfe9-4b6f-43b7-b5ac-3ac5000c7cd3" />
-
-**[Obs] Small drops are expensive at average cost, and there are many more of them.**
-- On average (hybrid) cost, drops under €100 cost 105% of their revenue. **The size depends on the method:** 124% under stops, 15% under weight.
-- **H4 is supported in direction.**
-- From Jan 2026, revenue per drop fell about 20% and web-shop drops rose 73% (Jan–Sep vs Jan–Sep). 1,008 of 1,396 customers order more often.
-- **[Hyp]** A web-shop change around January 2026. No policy history exists to confirm it.
-
-**[Obs] Cost per drop on a route depends on drop density, not distance.**
-- Correlation with drops per trip: r = −0.79. With km: r = −0.02. 22 routes.
-- **H5 is not supported as stated.**
-
-**[Calc] An extra drop costs very little in cash.**
-- Crew cost is driven by trips, not drops: an extra drop adds €0.74–1.57 of crew cost (regression over 11,772 trips).
-- **[Int]** Cutting small drops saves little cash. Cutting trips saves more.
-
-### Payment behaviour and write-offs (Q5)
-
-**[Obs] Every segment pays later than its terms.** Value-weighted, from the matured cohort:
-
-| Segment | Days past terms |
-|---|---|
-| Public sector | +33 |
-| Restaurants | +24 |
-| Hotels | +21 |
-| Independent shops | +21 |
-| Cleaning companies | +19 |
-| Retail chains | +14 |
-
-**[Obs] Write-offs are concentrated in a few accounts.**
-- €79.8k in total; 14 customers, of whom the top 10 hold 97%.
-- The 7 non-paying accounts have 96–100% of their Oct 2025–Mar 2026 invoices unpaid. Company-wide, only 2.8% of invoices that old are still open.
-- **H7 is supported for write-offs.** Financing cannot be tested until the rate is given.
-
-### Where losses come from, and how avoidable they are (Q6, Q8)
-
-<img width="1760" height="736" alt="image" src="https://github.com/user-attachments/assets/f7121fa0-d5c6-40f9-84ee-efdcf5c578c7" />
-
-**[Obs] Two kinds of loss-making account.**
-- **7 accounts** stay negative even if their delivery cost stays behind. These are the non-payers.
-- **25 accounts** are negative only if their delivery cost leaves with them.
-- Avoidable contribution of the 32: **−€54.9k to −€35.7k**.
-- The 5 worst accounts hold 81% of all negative CM4.
-
-**[Obs] Where low margins concentrate.**
-- **Retail chains:** CM4 margin 9.0% on 38% of revenue.
-- **Branch B05:** 10.3%, with 9 of its 66 customers negative. It runs the thinnest routes, R051 and R052.
-- **Restaurants:** 16 negative accounts and the highest delivery cost (9.7% of revenue).
-
----
-
-## Prioritised actions
-
-Every action has an owner, a primary KPI, a guardrail, an evaluation method and an evaluation period. The machine-readable version is `data/action_register.csv`.
-
-| P | Action | Owner | Primary KPI | Guardrail | How evaluated | Reliable evaluation | Confidence |
-|---|---|---|---|---|---|---|---|
-| 1 | **A2** Pass on the paper cost increase | Commercial director (finance manager validates) | Paper CM1 % and net price per unit | Review if repriced paper volume falls more than 10% (same months, adjusted for non-paper volume) | Difference-in-differences: paper vs other categories; repriced vs not yet repriced | 6–12 months | Medium |
-| 1 | **A1** Credit hold on the 7 non-payers, plus a standing hold rule | Finance manager | New unpaid invoices to the 7 (target 0); next cohort write-off rate | Finance manager signs off every exception | Invoice tracking; matured cohort | 7–9 months | High |
-| 1 | **A3** Discount approval limits for REP-09; threshold rule for all reps | Commercial director | Manual discount % of base on REP-09 lines | Review if REP-09 customer volume falls more than 10% vs other reps | Difference-in-differences vs other reps' customers | 3–6 months | High / Medium |
-| 2 | **A7** Collections on late payers (non-retail) | Finance manager | Value-weighted DSO and days beyond terms, new cohorts | Never block supply under A7 | Cohort DSO vs matched months | 6–9 months | Medium |
-| 2 | **A5** Fee on web-shop orders under €100, branch by branch | Commercial director + web-shop owner (TBC) | Web orders under €100; drops per trip; trips | Pause if small customers' revenue falls more than 5% vs control branches | Staggered rollout by branch | 6–12 months | Low–Medium |
-| 2 | **A6** More drops per trip on R051, R052, R031 | Logistics manager | Drops per trip; trips; cost per drop | At least 1 delivery a week; route revenue vs other routes | Difference-in-differences vs the other 19 routes | about 6 months | Low–Medium |
-| 3 | **A4** Retail-chain terms at renewal | Commercial director + managing director | Per-account CM3; discount + bonus % of gross | Walk-away if account CM3 would turn negative; MD approves top-10 accounts | Before/after per account, with retention | 12+ months | Low |
-| — | **A8** Close data gaps; quarterly model refresh | Finance manager | Open decisions closed; data feeds live | — | Quarterly refresh | first refresh about 3 months | n/a |
-
-## Impact calculations
-
-<img width="1760" height="864" alt="image" src="https://github.com/user-attachments/assets/871f7821-91ad-4a70-b671-480716a98ad0" />
-
-All amounts are €/year at window volumes. Parameters marked [A] are assumptions; the data has no price elasticities or contract terms. Staff time is shown in person-days, because Meltemi has not supplied staff rates.
-
-| Action | Formula (plain text) | Baseline | Eligible population | Controllable share / improvement [A] (cons / exp / opt) | Conservative | **Expected** | Optimistic | Costs |
-|---|---|---|---|---|---|---|---|---|
-| A2 | ΔCM1 = R × [(p + m0) × (1 − v) − m0] | Paper CM1 €880,773; m0 = 8.21% | R = paper revenue €10,732,196 × e | e = 64 / 80 / 100%; p = 3 / 5 / 8%; v = 8 / 5 / 2% | 144,798 | **372,593** | 823,789 | 10–15 person-days |
-| A1 | L × (WO − CM2 + drops × mc) + K × WO; one-off = r × open | CM4 −€42,818; WO €65,483; CM2 €29,783; 155 drops; open €68,563 | 7 accounts, €97.7k revenue | L/K = 100/0, 100/0, 70/30%; mc = €0 / €1.64 / €1.64; r = 0 / 10 / 25% | 35,700 | **35,954** (+6,856 one-off) | 44,813 (+17,141 one-off) | 3–5 person-days |
-| A3 | excess × r − c × revenue × CM3 margin | Excess €159,090 | REP-09 orders, €2,123,615 revenue; CM3 margin 8.59% | r = 25 / 50 / 75%; c = 3 / 2 / 1% | 34,298 | **75,895** | 117,492 | 2–4 person-days + configuration |
-| A7 | cash = revenue ÷ 365 × days; annual = cash × rate | Non-retail revenue €21,524,360 | Non-retail customers | days = 3 / 7 / 12 | one-off 176,913 | **one-off 412,796** | one-off 707,650 | 0.2–0.5 FTE |
-| | | | | | €1,769/yr per 1 pp | €4,128/yr per 1 pp | €7,077/yr per 1 pp | |
-| A5 | N × (pay × F + (combined + lost) × mc) − small revenue × lost × 31% | 4,500 web drops under €100; €160,378 revenue | Same | F = €5 / 8 / 10; pay/combined/lost = 40/45/15, 40/50/10, 45/50/5%; mc = €0.81 / 1.64 / 1.64 | 3,739 | **13,863** | 21,826 | Web-shop change (cost unknown) |
-| A6 | trips avoided × (fuel + tolls + s × crew) − v × route revenue × 10% | 3 routes, 684 trips | R051, R052 (+ R031) | target 3.5 / 4.0 / 4.5 drops per trip; s = 0 / 50 / 100%; v = 1 / 0.5 / 0% | 2,733 | **23,740** | 56,695 | 5–10 person-days |
-| A4 | gross × pp × (1 − v) − v × CM3 | Retail CM3 €1,219,344 | 46 chains, gross €18,577,990 | pp = 0.25 / 0.5 / 1.0; v = 5 / 2 / 0% | **−16,844** | **66,645** | 185,780 | Negotiation time |
-| **Total A1–A6** | | | | | **204,424** | **588,690** | **1,250,395** | |
-
-Context: window CM4 excluding financing is €5.66M.
-
-**Why the total is not a clean sum:**
-- A3 and A4 overlap on two retail chains, so A4 negotiates only agreed discounts and bonuses.
-- A2 and A4 partly overlap on retail-chain paper.
-- Run A2 and A3 before A4, so their effects can be measured separately.
-
-**Confidence of each estimate:**
-
-| Action | Confidence | Why |
-|---|---|---|
-| A2 | Medium | The cost gap is certain; customer reaction is assumed. The result stays positive at p = 3% as long as volume loss is below about 27% |
-| A1 | High | |
-| A3 | High (baseline) / Medium (reaction) | |
-| A7 | Medium | |
-| A5 | Low–Medium | |
-| A6 | Low–Medium | Whether crew cost varies by trip is unknown |
-| A4 | Low | The conservative case is negative |
-
-## Results timeline
-
-<img width="1760" height="832" alt="image" src="https://github.com/user-attachments/assets/8b3a9673-04de-44dd-bcfa-66c452212e6f" />
-
-| Action | Implementation | First leading indicator | First business result | Reliable evaluation | Why the evaluation takes this long |
-|---|---|---|---|---|---|
-| A1 | 1–2 weeks | 1–4 weeks | 1–2 months | 7–9 months | Write-offs land about 210 days after the invoice (p90 242) |
-| A2 | 4–8 weeks | 1–2 weeks after the price date | 1–2 months | 6–12 months | Paper is strongly seasonal, so volume loss needs same-month comparison |
-| A3 | 2–4 weeks | 1–2 weeks | 1 month | 3–6 months | Churn among about 70 customers needs at least a quarter |
-| A7 | 4–6 weeks | 1–3 months | 2–4 months | 6–9 months | New invoices must reach terms (27–88 days), then mature |
-| A5 | 4–8 weeks | 2–4 weeks | 1–3 months | 6–12 months | The July peak must pass, with branch comparisons |
-| A6 | 4–8 weeks | 1–2 weeks | 1–2 months | about 6 months | Customer retention plus a seasonal check |
-| A4 | 3–12 months (renewal dates unknown) | At signature | 1–2 months after new terms | 12+ months | Bonuses settle by calendar year |
-
-**Suggested sequence:** start A1, A2 and A3 now; A5, A6 and A7 next; A4 at each renewal; A8 throughout.
+| Action | Conservative (€/yr) | Expected (€/yr) | Optimistic (€/yr) | Confidence |
+| --- | --- | --- | --- | --- |
+| A2 Pass on the paper cost increase | 144,798 | 372,593 | 823,789 | Medium |
+| A3 Discount limits (one rep, plus a threshold for all) | 34,298 | 75,895 | 117,492 | High / Medium |
+| A4 Retail-chain terms at renewal | −16,844 | 66,645 | 185,780 | Low |
+| A1 Credit hold on 7 non-payers | 35,700 | 35,954 | 44,813 | High |
+| A6 More drops per trip on 3 routes | 2,733 | 23,740 | 56,695 | Low–Medium |
+| A5 Fee on web orders under €100 | 3,739 | 13,863 | 21,826 | Low–Medium |
+| **Total A1–A6** | **204,424** | **588,690** | **1,250,395** |  |
+
+A7 (collections on late payers) adds one-off cash of €176.9k / €412.8k / €707.7k (conservative / expected / optimistic) and about €4.1k a year in saved financing per percentage point of rate. A1 also frees a one-off €6.9k (expected). A8 is a data and governance enabler with no value attached.
+
+- **Where the value sits:** three quick, low-risk actions (A1, A2, A3) carry 82% of the expected value.
+- **Not a clean sum:** A3 and A4 overlap on two retail chains and A2 and A4 overlap on retail-chain paper, so run A2 and A3 before A4.
+- **Parameters are assumptions:** the data has no price elasticities or contract terms. A2 stays positive at a 3% price rise as long as paper volume loss stays below about 27%.
+- **Costs:** mostly staff time, such as 10–15 person-days for A2 and 3–5 for A1. Staff rates were not supplied, so no euro cost is shown.
+
+In simple words: if the plan works as expected, the business keeps about €0.6M more a year. It could be a third of that or double.
+
+## 8. Actions
+
+Every action has an owner, a main measure, a guardrail and a way to check whether it worked. Start A1, A2 and A3 now, then A5, A6 and A7, then A4 at each renewal, with A8 running throughout.
+
+| P | Action | Owner | Main measure | Guardrail | Implementation | First results | Reliable answer |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | A2 Pass on the paper cost increase | Commercial director (finance validates costs) | Paper margin and net price per unit | Review if repriced paper volume falls more than 10% | 4–8 weeks | 1–2 months | 6–12 months |
+| 1 | A1 Credit hold on the 7 non-payers, plus a standing rule | Finance manager | New unpaid invoices to the 7 (target 0); next cohort write-off rate | Finance manager signs off every exception | 1–2 weeks | 1–2 months | 7–9 months |
+| 1 | A3 Discount approval limits (one rep, then a threshold for all) | Commercial director | Manual discount % on that rep’s lines | Review if that rep’s customer volume falls more than 10% vs other reps | 2–4 weeks | 1 month | 3–6 months |
+| 2 | A7 Collections on late payers (non-retail) | Finance manager | Value-weighted days to pay | Never block supply under A7 | 4–6 weeks | 2–4 months | 6–9 months |
+| 2 | A5 Fee on web orders under €100, branch by branch | Commercial director with the web-shop owner (to be confirmed) | Web orders under €100; drops per trip | Pause if small customers’ revenue falls more than 5% vs control branches | 4–8 weeks | 1–3 months | 6–12 months |
+| 2 | A6 More drops per trip on 3 thin routes | Logistics manager | Drops per trip; cost per drop | At least 1 delivery a week; route revenue vs other routes | 4–8 weeks | 1–2 months | about 6 months |
+| 3 | A4 Retail-chain terms at renewal | Commercial director and managing director | Per-account CM3 after renewal | Walk away if account CM3 would turn negative; MD approves the top 10 accounts | 3–12 months (renewal dates unknown) | 1–2 months after new terms | 12+ months |
+| Enabler | A8 Close data gaps; quarterly model refresh | Finance manager | Open decisions closed; data feeds live | n/a | 2–6 weeks | n/a | first refresh in about 3 months |
+
+Implementation is the work to start. First results are the first business signals. A reliable answer needs a fair comparison (for example write-offs land about 210 days after the invoice, and paper is strongly seasonal).
+
+## Decisions changed
+
+The review changes the rule for protecting and fixing accounts: from managing by revenue rank to managing by the driver of the loss.
+
+| Decision | Before this review | After this review |
+| --- | --- | --- |
+| Which customers to protect or fix | Rank by revenue; assume big accounts hide losses | Big accounts earn the most euros at lower margins. Only 1 of the top 50 loses money, and its loss is smaller than its manual discount |
+| What to do with small accounts | Treat as exit candidates | Do not exit. Their losses are mostly allocated delivery cost that would stay. Change terms (a fee, delivery days) instead |
+| Where the biggest lever is | Customer selection | Paper pricing. It explains the margin erosion and is a pricing issue, not a customer issue |
+| Who gets credit and deliveries | Deliveries continued to the 7 non-payers (€97.7k in the window) | Hold supply to the 7 non-payers, which drive 78% of customer losses, and adopt a standing hold rule |
+| How discounts are controlled | One rep averaged 8% manual discount, the other 19 about 0.45% | Approval limits, starting with the one rep whose discounts run about €159k a year above the mix, and a threshold rule for all |
+| How to rank customers | Revenue rank, or fully loaded profit with allocated overheads | Contribution layers CM1–CM4, with the allocation method tested for rank stability before acting |
+
+**Technical note.** The analysis was reproduced from raw data through a MS SQL Server model. Revenue ties to the cent across sales lines, drops and invoices.
