@@ -6,7 +6,7 @@ serving them. It supplies consumables to the hospitality and cleaning trades: pa
 supplies and kitchen equipment. It sells about 535 products bought from 14 suppliers. It operates from a head office and 7 branches in Greece, Bulgaria and Cyprus. 22 sales 
 representatives serve about 1,545 customers: restaurants, hotels, independent shops, cleaning companies, retail chains and public-sector buyers. Its own fleet of 29 trucks 
 delivers on 22 routes.
-Meltemi’s records start in January 2022 and run on two systems: a legacy system through 
+Company’s records start in January 2022 and run on two systems: a legacy system through 
 October 2023 and a current one after it
 
 ### Management report
