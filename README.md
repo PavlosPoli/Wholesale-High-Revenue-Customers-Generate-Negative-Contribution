@@ -220,12 +220,6 @@ Every action has an owner, a primary KPI, a guardrail, an evaluation method and 
 | 3 | **A4** Retail-chain terms at renewal | Commercial director + managing director | Per-account CM3; discount + bonus % of gross | Walk-away if account CM3 would turn negative; MD approves top-10 accounts | Before/after per account, with retention | 12+ months | Low |
 | — | **A8** Close data gaps; quarterly model refresh | Finance manager | Open decisions closed; data feeds live | — | Quarterly refresh | first refresh about 3 months | n/a |
 
-**Considered and not recommended [approved Phase 6]:**
-- **Exit the 25 small delivery-driven accounts.** It saves little cash and loses positive CM1; their ranking is also unstable.
-- **Exit CUS-00261.** Its €49.9k manual discount is larger than its €6.8k loss.
-- **Rank customers on fully loaded profit.** The overhead allocation has no causal basis.
-- **Target "remote" routes.** Density, not distance, drives cost.
-
 ## Impact calculations
 
 <img width="1760" height="864" alt="image" src="https://github.com/user-attachments/assets/871f7821-91ad-4a70-b671-480716a98ad0" />
