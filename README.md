@@ -71,31 +71,7 @@ Three quick, low-risk actions carry 82% of the expected value:
 - **€5.61M** covers the 1,348 ranked customers.
 - The €50.0k difference is the unattributed member.
 
-## 5. Data quality: what was fixed and what remains
-
-The data was reliable enough for decisions after cleaning. 23 issues were found in Phase 2, plus one more (DQ-24) during cleaning.
-
-**What mattered most:**
-
-| Issue | Treatment | Remaining effect |
-|---|---|---|
-| System switch on **31 May / 3 Jun 2024**, not Oct 2023 as in the brief; the two systems share no IDs | Joined through the ID map plus a same-digit rule. 67 customers and 20 products are pending confirmation | Pending links = 1.83% of window revenue. Switching them off leaves 18 of the bottom 20 unchanged |
-| Invoices carry no amounts | Revenue rebuilt from lines | 97.9% of invoices match payments within 0.5% |
-| Prices off by 100× (966 order lines; 18 price-history entries) | Fixed and checked against payments | None |
-| BGN prices | Converted at the fixed 1.95583 | None |
-| Duplicate customers and products (45 + 15) | Merged into their twin (pending confirmation) | None material |
-| Trip-cost outliers (€183.7k) | Set to route medians; the recorded value is kept as a sensitivity | 16 of 20 bottom accounts unchanged |
-| Bonuses never recorded | Derived from agreements (rule assumed) | Bonus = 1.2% of revenue; removing it keeps 19 of 20 |
-| Unlinked payments (€1.36M); "X" payments (€243k) | Kept and flagged; "X" excluded by switch | Keeping "X" changes nothing in the ranking |
-| Recent invoices still open (right-censoring) | Cash costs taken from a matured cohort | — |
-
-**Reconciliation [Obs]:**
-- **25 of 25** model integrity tests pass.
-- Revenue agrees to the cent across sales lines, invoices, the monthly mart and the window mart.
-- Settlement exceeds the rebuilt billing by 0.09–0.14% a year.
-- **A tolerance has still not been agreed** (proposal: ±0.5%).
-
-## 6. KPI summary
+## KPI summary
 
 | KPI | Oct 22–Sep 23 | Oct 23–Sep 24 | Oct 24–Sep 25 | **Oct 25–Sep 26** | Change vs prior |
 |---|---|---|---|---|---|
@@ -128,7 +104,7 @@ Margins are % of net revenue in the same window.
 
 ### 7.1 Revenue rank vs contribution (Q1)
 
-![Big customers still earn the most; the 32 loss-makers are almost all small](charts/01_revenue_vs_contribution.png)
+<img width="1760" height="896" alt="image" src="https://github.com/user-attachments/assets/3d1fafd7-707a-4bbd-b84a-8ec0260a296e" />
 
 **[Obs] Revenue rank predicts contribution in euros, but not margin.**
 - Rank correlation of revenue with CM4 €: **0.95**. With CM4 margin %: 0.39.
@@ -136,12 +112,13 @@ Margins are % of net revenue in the same window.
 - The top decile brings 56.4% of revenue and 45.5% of CM4, at a 12.9% CM4 margin (19.9–21.5% in deciles 2–6).
 - **H1 is partly supported:** big accounts earn lower margins, not losses.
 
-![The last 32 accounts give back only €55k — 1% of total contribution](charts/05_whale_curve.png)
+<img width="1760" height="896" alt="image" src="https://github.com/user-attachments/assets/08a08e30-9760-440c-bb5a-a38e0c8c19bd" />
 
 ### 7.2 Paper: the main cause of margin erosion
 
-![All of the margin decline is paper](charts/03_paper_margin.png)
-![Paper margin dropped in one step](charts/04_paper_margin_monthly.png)
+<img width="1760" height="896" alt="image" src="https://github.com/user-attachments/assets/6ccdea4f-8496-442d-bab8-4c70f7df1583" />
+
+<img width="1760" height="896" alt="image" src="https://github.com/user-attachments/assets/0242db48-d22a-44e3-aaf4-1a8f5544bca3" />
 
 **[Obs] Paper costs jumped once and stayed up.**
 - Purchase prices rose a median 15.6% on 1 Feb 2025, across all 91 paper products and all 3 suppliers.
@@ -157,7 +134,7 @@ Margins are % of net revenue in the same window.
 - Leakage (agreed + manual + bonus + credits, as % of list): 25.9% in the top revenue decile and **29.6% for retail chains**, against 9.8–17.7% elsewhere.
 - **H2 is supported.**
 
-![From Sep 2024 one rep discounts 8% of value](charts/08_rep09_discount.png)
+<img width="1760" height="896" alt="image" src="https://github.com/user-attachments/assets/e264c7c6-27fb-4399-88ab-b0be9a43ab3e" />
 
 **[Obs] One rep, REP-09, stands apart on manual discounts.**
 - 8.0% of value, against 0.42–0.49% for each of the other 19 reps.
@@ -175,8 +152,9 @@ Margins are % of net revenue in the same window.
 
 ### 7.4 Delivery and order size (Q3–Q4)
 
-![Drops under €100 are 19% of deliveries but 0.6% of revenue](charts/06_drop_size_bands.png)
-![Since January 2026, customers order more often and in smaller amounts](charts/07_drop_trend.png)
+<img width="1760" height="896" alt="image" src="https://github.com/user-attachments/assets/f34ef887-0ed5-4ff5-8331-c0edd3080c57" />
+
+<img width="1760" height="992" alt="image" src="https://github.com/user-attachments/assets/54bfdfe9-4b6f-43b7-b5ac-3ac5000c7cd3" />
 
 **[Obs] Small drops are expensive at average cost, and there are many more of them.**
 - On average (hybrid) cost, drops under €100 cost 105% of their revenue. **The size depends on the method:** 124% under stops, 15% under weight.
@@ -212,7 +190,7 @@ Margins are % of net revenue in the same window.
 
 ### 7.6 Where losses come from, and how avoidable they are (Q6, Q8)
 
-![Non-payment drives 78% of all customer losses](charts/09_loss_drivers.png)
+<img width="1760" height="736" alt="image" src="https://github.com/user-attachments/assets/f7121fa0-d5c6-40f9-84ee-efdcf5c578c7" />
 
 **[Obs] Two kinds of loss-making account.**
 - **7 accounts** stay negative even if their delivery cost stays behind. These are the non-payers.
@@ -225,34 +203,9 @@ Margins are % of net revenue in the same window.
 - **Branch B05:** 10.3%, with 9 of its 66 customers negative. It runs the thinnest routes, R051 and R052.
 - **Restaurants:** 16 negative accounts and the highest delivery cost (9.7% of revenue).
 
-### 7.7 Robustness (Q9)
-
-![The bottom-20 list survives most tests](charts/10_robustness.png)
-
-**[Obs] How stable the bottom 20 is.**
-- The 7 non-payers stay at the bottom under every test except overhead allocation.
-- The small-account tail moves with the delivery-cost method: 13–18 of the bottom 20 stay.
-- Allocating overheads by revenue makes 333 accounts negative, including the retail chains. This is a sensitivity only: overheads are mostly fixed.
-- The system switch did not distort ranks: rank correlation was 0.64 across the switch, against 0.63–0.69 in periods without one. **H9 is supported.**
-- Year to year, only 9 of the bottom 20 repeat. **[Int]** One year's list is a weak basis for exiting small accounts.
-
-**Hypothesis scorecard:**
-
-| | Verdict |
-|---|---|
-| H1 | Partly supported |
-| H2 | Supported |
-| H3 | Supported (REP-09 only) |
-| H4 | Supported (direction) |
-| H5 | Not supported |
-| H6 | Not supported |
-| H7 | Supported for write-offs; financing untested |
-| H8 | Answered by the portfolio below |
-| H9 | Supported |
-
 ---
 
-## 8. Prioritised action portfolio
+## Prioritised actions
 
 Every action has an owner, a primary KPI, a guardrail, an evaluation method and an evaluation period. The machine-readable version is `data/action_register.csv`.
 
@@ -275,7 +228,7 @@ Every action has an owner, a primary KPI, a guardrail, an evaluation method and 
 
 ## 9. Impact calculations
 
-![Three quick actions carry 82% of the expected €589k a year](charts/11_impact_ranges.png)
+<img width="1760" height="864" alt="image" src="https://github.com/user-attachments/assets/871f7821-91ad-4a70-b671-480716a98ad0" />
 
 All amounts are €/year at window volumes. Parameters marked [A] are assumptions; the data has no price elasticities or contract terms. Staff time is shown in person-days, because Meltemi has not supplied staff rates.
 
@@ -310,9 +263,9 @@ Context: window CM4 excluding financing is €5.66M.
 | A6 | Low–Medium | Whether crew cost varies by trip is unknown |
 | A4 | Low | The conservative case is negative |
 
-## 10. Results timeline
+## Results timeline
 
-![First results 2–6 months after go-ahead; reliable answers take 7–14 months](charts/12_timeline.png)
+<img width="1760" height="832" alt="image" src="https://github.com/user-attachments/assets/8b3a9673-04de-44dd-bcfa-66c452212e6f" />
 
 | Action | Implementation | First leading indicator | First business result | Reliable evaluation | Why the evaluation takes this long |
 |---|---|---|---|---|---|
@@ -325,39 +278,3 @@ Context: window CM4 excluding financing is €5.66M.
 | A4 | 3–12 months (renewal dates unknown) | At signature | 1–2 months after new terms | 12+ months | Bonuses settle by calendar year |
 
 **Suggested sequence:** start A1, A2 and A3 now; A5, A6 and A7 next; A4 at each renewal; A8 throughout.
-
-## 11. Limitations and what cannot be concluded
-
-| Gap | What it means | Data needed |
-|---|---|---|
-| No financing rate | CM4 excludes financing; A7 is shown as cash plus a saving per 1 pp | Cost of debt or required return |
-| Bonus rule assumed | Bonus is 1.2% of revenue, unverified | Bonus payment records |
-| No crew hours or overtime | The A5 and A6 savings depend on whether crew cost varies by trip | Driver hours, overtime |
-| No pricing or contract history | Cannot say why paper prices lagged, or which contracts allow change | Price-update log, contract clauses, renewal dates |
-| No web-shop policy history | Cannot say why small orders grew | Minimum-order and delivery-fee history |
-| No credit limits or holds | Cannot say why non-payers kept receiving goods | Credit-control settings |
-| No discount approval log | Cannot say why REP-09's practice began | Approval records |
-| No sales-visit cost | Accounts that need many visits may look better than they are | Visit log |
-| Customer attributes are a snapshot | Segment and terms are applied to the whole window | Attribute history |
-| Window ends 30 Sep 2026 | Late credits and write-offs are still arriving | Refresh after Q1 2027 |
-| Correlation is not cause | The drop trend, route density and REP-09 findings are patterns, not proven causes | The data above |
-
-**Decisions still open (needed before go-live):**
-- reconciliation tolerance;
-- bottom-20 stability threshold;
-- financing rate;
-- base delivery method and the avoidable split;
-- bonus rule;
-- keep or drop the pending links;
-- action owners for credit control and the web shop.
-
-## 12. Changes since approval and open inconsistencies
-
-| # | Item | Status |
-|---|---|---|
-| **E1** | **Marginal cost per drop** in A1 and A5 was €2.30 in the approved Phase 6. It wrongly added the hybrid *average* fuel cost (€0.70) to the regression crew cost. The regression gives €1.64. Effect: A1 expected −€102, A5 expected −€1,782; portfolio expected €590,574 → **€588,690**, optimistic €1,252,100 → **€1,250,395**. No priority or conclusion changes | **Corrected** in all deliverables. The approved version is kept in `audit_outputs/K_impact_scenarios_v1_approved.csv` |
-| I1 | The brief and the Phase 1 charter (H9) date the system switch to Oct/Nov 2023; the data shows 31 May / 3 Jun 2024 (DQ-02) | Deliverables use Jun 2024. **Awaiting Meltemi confirmation** |
-| I2 | Two CM4 totals, €5.66M and €5.61M | Not an error: the €50.0k difference is the UNATTRIBUTED member. Both are labelled |
-| I3 | The approved Phase 6 timings did not say whether "first result" and "evaluation" periods run from go-ahead or from go-live | The timeline chart counts them from go-live (upper bounds). **Please confirm** |
-| I4 | Small-drop counts: Jan–Sep 2025 → 2026 figures (854 → 5,520) include unattributed drops; window figures (5,711) exclude them | The direction is unaffected. Both are labelled |
-| I5 | Reconciliation tolerance and stability threshold not agreed (success criteria 1–2 of the brief) | **Open.** Results are reported against the proposals (±0.5%; 13–18 of 20 observed) |
