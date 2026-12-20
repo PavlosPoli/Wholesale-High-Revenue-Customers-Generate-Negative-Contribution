@@ -66,7 +66,7 @@ Three quick, low-risk actions carry 82% of the expected value:
 
 ## Definitions
 
-| Term | Definition (approved, Phase 4) |
+| Term | Definition (approved) |
 |---|---|
 | Net revenue | Delivered qty × list price × (1 − agreed %) × (1 − manual %). Rebuilt from lines; matches payments to the cent on 91.3% of invoices |
 | **CM1** gross margin | Net revenue − cost of goods (purchase price in force on the order date) |
