@@ -115,7 +115,7 @@ A7 (collections on late payers) adds one-off cash of €176.9k / €412.8k / €
 
 In simple words: if the plan works as expected, the business keeps about €0.6M more a year. It could be a third of that or double.
 
-## 8. Actions
+## Actions
 
 Every action has an owner, a main measure, a guardrail and a way to check whether it worked. Start A1, A2 and A3 now, then A5, A6 and A7, then A4 at each renewal, with A8 running throughout.
 
