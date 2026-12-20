@@ -1,4 +1,14 @@
 # Wholesale: Customer Profitability Review
+### Business context
+
+A wholesale distributor used here as a portfolio case, asks for a review of which customer accounts earn and which lose money after all costs of 
+serving them. It supplies consumables to the hospitality and cleaning trades: paper and tissue, cleaning chemicals, gloves, disposable tableware, food packaging, guest hygiene, office 
+supplies and kitchen equipment. It sells about 535 products bought from 14 suppliers. It operates from a head office and 7 branches in Greece, Bulgaria and Cyprus. 22 sales 
+representatives serve about 1,545 customers: restaurants, hotels, independent shops, cleaning companies, retail chains and public-sector buyers. Its own fleet of 29 trucks 
+delivers on 22 routes.
+Meltemi’s records start in January 2022 and run on two systems: a legacy system through 
+October 2023 and a current one after it
+
 ### Management report
 
 **Analysis window:** Oct 2025–Sep 2026 (prior window: Oct 2024–Sep 2025)
